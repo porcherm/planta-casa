@@ -19,8 +19,8 @@
 
 /* Portas/janelas: área de clique invisível, destacada ao passar o mouse ou selecionar */
 .ed-abertura { stroke: transparent; stroke-linecap: round; cursor: grab; }
-.ed-abertura:hover { stroke: rgba(79, 134, 255, .3); }
-.ed-abertura.is-sel { stroke: rgba(79, 134, 255, .55); }
+.ed-abertura:hover { stroke: rgba(106, 150, 255, .3); }
+.ed-abertura.is-sel { stroke: rgba(106, 150, 255, .55); }
 #editor-svg.modo-adicionar .ed-abertura { pointer-events: none; }
 
 /* Alças de redimensionar / cantos das formas livres */
@@ -79,7 +79,7 @@
 .ed-cabeca h2 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 22px;
   line-height: 1.15;
   text-wrap: balance;
@@ -99,7 +99,7 @@
   background: var(--bg);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
-  padding: 7px 9px;
+  padding: 8px;
   color: var(--fg);
   font: inherit;
   font-size: 14px;
@@ -113,12 +113,12 @@
 .ed-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .btn.perigo { border-color: rgba(255, 122, 122, .45); color: var(--danger); background: transparent; }
 .btn.perigo:hover { border-color: var(--danger); }
-.ed-dica { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+.ed-dica { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 
 /* Salvar */
-.ed-salvar { border-top: 1px solid var(--line); padding-top: 14px; }
+.ed-salvar { border-top: 1px solid var(--line); padding-top: 16px; }
 .ed-salvar .ed-acoes { margin-top: 8px; }
-.ed-status { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.ed-status { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 .ed-status.aviso { color: var(--wait); }
 .ed-status.ok { color: var(--ok); }
 .ed-status.erro { color: var(--danger); }
@@ -126,8 +126,8 @@
 /* Aviso de rascunho salvo */
 .ed-rascunho {
   font-size: 13px;
-  background: rgba(226, 181, 83, .08);
-  border: 1px solid rgba(226, 181, 83, .35);
+  background: rgba(216, 178, 94, .06);
+  border: 1px solid rgba(216, 178, 94, .3);
   border-radius: 10px;
   padding: 10px 12px;
 }

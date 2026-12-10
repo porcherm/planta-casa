@@ -67,5 +67,5 @@ function renderizarLista(dados) {
   const qtd = dados.comodos.length;
   $('area-total').textContent = formatarArea(areaInterna);
   $('area-sacadas').textContent = formatarArea(areaSacadas);
-  $('r-count').textContent = `${qtd} ${qtd === 1 ? 'ESPAÇO' : 'ESPAÇOS'}`;
+  $('r-count').textContent = `${qtd} ${qtd === 1 ? 'espaço' : 'espaços'}`;
 }

@@ -13,12 +13,12 @@ const cor = (valor) => new THREE.Color(valor);
 function criarMateriais() {
   const padrao = (opcoes) => new THREE.MeshStandardMaterial({ metalness: 0, ...opcoes });
   return {
-    parede: padrao({ color: cor(lerVariavelCss('--wall', '#d6dff0')), roughness: 0.92 }),
-    guarda: padrao({ color: cor(lerVariavelCss('--rail', '#7f93bd')), roughness: 0.5, metalness: 0.2, transparent: true, opacity: 0.55 }),
+    parede: padrao({ color: cor(lerVariavelCss('--wall', '#e3e5e9')), roughness: 0.92 }),
+    guarda: padrao({ color: cor(lerVariavelCss('--rail', '#8d9099')), roughness: 0.5, metalness: 0.2, transparent: true, opacity: 0.55 }),
     vao: padrao({ color: cor(TIPOS_COMODO.circulacao.cor3d), roughness: 0.85 }),
-    vidro: padrao({ color: cor(lerVariavelCss('--accent', '#4f86ff')), roughness: 0.1, metalness: 0.3, transparent: true, opacity: 0.32 }),
-    folhaPorta: padrao({ color: cor('#b9c4d8'), roughness: 0.6 }),
-    vidroFosco: padrao({ color: cor('#dfe7f3'), roughness: 0.35, metalness: 0.05, transparent: true, opacity: 0.9 }),
+    vidro: padrao({ color: cor(lerVariavelCss('--accent', '#6a96ff')), roughness: 0.1, metalness: 0.3, transparent: true, opacity: 0.32 }),
+    folhaPorta: padrao({ color: cor('#c5c7cc'), roughness: 0.6 }),
+    vidroFosco: padrao({ color: cor('#e2e4e8'), roughness: 0.35, metalness: 0.05, transparent: true, opacity: 0.9 }),
     madeira: padrao({ color: cor('#5b3b28'), roughness: 0.7 }),
     aresta: new THREE.LineBasicMaterial({ color: 0x4f86ff, transparent: true, opacity: 0.35 }),
   };

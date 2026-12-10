@@ -7,16 +7,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wait); flex: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wait); flex: none; }
 .dot.ok { background: var(--ok); }
 
 /* Botões */
@@ -24,19 +23,20 @@
   border: 1px solid var(--line-strong);
   background: var(--surface-2);
   color: var(--fg);
-  border-radius: 9px;
+  border-radius: 8px;
   padding: 8px 12px;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: border-color .15s, background .15s;
+  transition: border-color .15s, background-color .15s, transform .1s;
 }
-.btn:hover { border-color: var(--accent); }
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: scale(.98); }
 .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.btn.primary:hover { filter: brightness(1.1); }
-.btn.sm { padding: 6px 11px; font-size: 12.5px; }
-.btn.ico { width: 32px; padding: 5px 0; font-size: 16px; line-height: 1; }
+.btn.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.btn.primary:hover { background: #ffffff; border-color: #ffffff; }
+.btn.sm { padding: 6px 12px; font-size: 12px; }
+.btn.ico { width: 32px; padding: 6px 0; font-size: 16px; line-height: 1; display: inline-grid; place-items: center; }
 
 /* Seletor segmentado (Planta 2D / Modelo 3D) */
 .seg {
@@ -44,8 +44,8 @@
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 3px;
-  gap: 2px;
+  padding: 4px;
+  gap: 4px;
 }
 .seg button {
   border: 0;
@@ -53,54 +53,51 @@
   color: var(--muted);
   font-weight: 500;
   font-size: 13px;
-  padding: 7px 14px;
-  border-radius: 7px;
+  padding: 6px 14px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background .15s, color .15s;
+  transition: background-color .15s, color .15s;
 }
 .seg button:hover { color: var(--fg); }
+@media (max-width: 600px) {
+  .seg button { white-space: nowrap; padding: 6px 10px; }
+}
 .seg button[aria-pressed="true"] {
   background: var(--surface-2);
   color: var(--fg);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px var(--line-strong);
 }
 
 /* Grupo de controles e chips de camada */
 .grp { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .grp-t {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-right: 2px;
+  font-size: 12px;
+  color: var(--subtle);
+  margin-right: 4px;
 }
 .chip-t {
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--muted);
-  border-radius: 999px;
-  padding: 5px 11px;
+  border-radius: 8px;
+  padding: 6px 12px;
   font-size: 12px;
   cursor: pointer;
-  transition: background .15s, color .15s, border-color .15s;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
 .chip-t:hover { color: var(--fg); }
-.chip-t[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--fg); }
+.chip-t[aria-pressed="true"] { background: var(--surface-2); border-color: var(--line-strong); color: var(--fg); }
 
 /* Legenda de cores */
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  gap: 8px 16px;
+  font-size: 12px;
   color: var(--muted);
 }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.sw { width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--line-strong); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--line-strong); }
 .sw.interno { background: var(--room-interno); }
 .sw.circulacao { background: var(--room-circulacao); }
 .sw.sacada { background: var(--room-sacada); border-color: var(--rail); border-style: dashed; }
@@ -119,15 +116,14 @@
 .ov-top { top: 12px; left: 12px; right: 12px; justify-content: space-between; align-items: flex-start; }
 .ov-bottom { left: 12px; right: 12px; bottom: 12px; }
 .tag {
-  background: rgba(4, 6, 11, .78);
+  background: rgba(14, 15, 17, .9);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 6px 10px;
   font-size: 12px;
   color: var(--muted);
-  backdrop-filter: blur(6px);
 }
-.tag b { color: var(--fg); font-weight: 600; }
+.tag b { color: var(--fg); font-weight: 500; }
 .fallback {
   position: absolute;
   inset: 0;
@@ -139,81 +135,77 @@
 }
 
 /* Card genérico */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
 
 /* Card: cômodo selecionado */
-.detail { display: flex; flex-direction: column; gap: 14px; }
+.detail { display: flex; flex-direction: column; gap: 16px; }
+.detail .eyebrow { margin-bottom: -8px; }
 .detail h2 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 26px;
+  font-weight: 600;
+  font-size: 28px;
   line-height: 1.1;
-  letter-spacing: -.01em;
   text-wrap: balance;
 }
 .chip {
   align-self: flex-start;
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 3px 9px;
+  font-size: 12px;
+  padding: 2px 8px;
   border-radius: 6px;
   border: 1px solid var(--line-strong);
   color: var(--muted);
 }
 .aviso-room {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
   font-size: 13px;
   color: var(--fg);
-  background: rgba(226, 181, 83, .08);
-  border: 1px solid rgba(226, 181, 83, .35);
+  background: rgba(216, 178, 94, .06);
+  border: 1px solid rgba(216, 178, 94, .3);
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 12px;
 }
 .aviso-room .dot { margin-top: 6px; }
 
-dl.medidas { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
-dl.medidas div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+dl.medidas { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+dl.medidas div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 dl.medidas dt { font-size: 12px; color: var(--muted); }
 dl.medidas dd { margin: 0; font-family: var(--f-mono); font-size: 18px; font-variant-numeric: tabular-nums; }
 
 /* Card: lista de cômodos */
 .rooms h3 {
   margin: 0;
-  font-family: var(--f-display);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 16px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
 }
-.rooms h3 small { font-family: var(--f-mono); font-weight: 400; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
-.rooms ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.rooms h3 small { font-family: var(--f-mono); font-weight: 400; font-size: 12px; color: var(--subtle); }
+.rooms ul { list-style: none; margin: 12px -8px 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .rooms li button {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 12px;
+  gap: 4px 12px;
   text-align: left;
   background: transparent;
   border: 0;
-  border-radius: 9px;
-  padding: 9px 10px;
+  border-radius: 8px;
+  padding: 8px;
   cursor: pointer;
-  transition: background .15s;
+  transition: background-color .15s;
 }
 .rooms li button:hover { background: var(--surface-2); }
-.rooms li button[aria-current="true"] { background: var(--accent-soft); }
-.rooms li button[aria-current="true"] .r-nome { color: var(--accent); }
-.r-nome { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 7px; }
+.rooms li button[aria-current="true"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.rooms li button[aria-current="true"] .r-area { color: var(--accent); }
+.r-nome { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
 .r-area { font-family: var(--f-mono); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
-.r-med { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.r-med { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 12px; color: var(--subtle); font-variant-numeric: tabular-nums; }
 
-.total { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding: 12px 10px 0; border-top: 1px solid var(--line); }
+.total { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 16px 0 0; }
 .total div { display: flex; justify-content: space-between; align-items: baseline; }
 .total span { color: var(--muted); font-size: 13px; }
 .total strong { font-family: var(--f-mono); font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -223,8 +215,8 @@ dl.medidas dd { margin: 0; font-family: var(--f-mono); font-size: 18px; font-var
 .tag.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; color: var(--fg); }
 
 /* Botão "Baixar PNG" (canto superior direito da planta) */
-.ov-acoes { margin-left: auto; display: flex; gap: 6px; }
-.btn-exportar { display: inline-flex; align-items: center; gap: 6px; }
+.ov-acoes { margin-left: auto; display: flex; gap: 8px; }
+.btn-exportar { display: inline-flex; align-items: center; gap: 8px; }
 .btn-exportar:disabled { opacity: .6; cursor: progress; }
 
 /* Erro nos dados da planta */

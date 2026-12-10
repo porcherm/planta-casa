@@ -118,15 +118,15 @@ function desenharFolha(f, classe) {
 }
 
 /**
- * Texto "ENTRADA" do lado de fora do apartamento.
+ * Texto "Entrada" do lado de fora do apartamento.
  * Em parede vertical, fica de pé ao longo da parede, para não sair do desenho.
  */
 function rotuloEntrada(a, b, horizontal, interno) {
   const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
   const cx = interno.minX + interno.w / 2, cy = interno.minY + interno.h / 2;
-  if (horizontal) return texto('ent-txt', mx, my > cy ? my + 42 : my - 28, 'ENTRADA');
+  if (horizontal) return texto('ent-txt', mx, my > cy ? my + 42 : my - 28, 'Entrada');
   const x = mx > cx ? mx + 30 : mx - 18;
-  return texto('ent-txt', x, my, 'ENTRADA', girar(-90, x, my));
+  return texto('ent-txt', x, my, 'Entrada', girar(-90, x, my));
 }
 
 function desenharPorta(p, interno) {
