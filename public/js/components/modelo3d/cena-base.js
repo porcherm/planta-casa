@@ -16,7 +16,7 @@ export function criarCenaBase(host) {
   renderer.outputEncoding = THREE.sRGBEncoding;
   host.appendChild(renderer.domElement);
 
-  const fundo = new THREE.Color(lerVariavelCss('--bg', '#04060b'));
+  const fundo = new THREE.Color(lerVariavelCss('--bg', '#0e0f11'));
   const scene = new THREE.Scene();
   scene.background = fundo;
   scene.fog = new THREE.Fog(fundo, 24, 52);

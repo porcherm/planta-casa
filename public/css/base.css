@@ -1,39 +1,40 @@
 /* ==========================================================================
    Base — design tokens, reset e tipografia global
-   Tema: "prancheta noturna" (fundo escuro, linhas em azul)
+   Tema: "prancheta noturna" — grafite neutro, paredes claras;
+   o azul fica só no que está selecionado e nas cotas
    ========================================================================== */
 
 :root {
   /* Superfícies */
-  --bg: #04060b;
-  --glow: #0b1a3a;
-  --surface: #0a1120;
-  --surface-2: #0f1b33;
-  --line: #1a2844;
-  --line-strong: #2b3f66;
+  --bg: #0e0f11;
+  --surface: #151619;
+  --surface-2: #1c1d21;
+  --line: #24262b;
+  --line-strong: #34373e;
 
   /* Texto e destaque */
-  --fg: #e7edf8;
-  --muted: #8a99b8;
-  --accent: #4f86ff;
-  --accent-soft: rgba(79, 134, 255, .16);
+  --fg: #e8e9ec;
+  --muted: #8d9099;
+  --subtle: #62656d;
+  --accent: #6a96ff;
+  --accent-soft: rgba(106, 150, 255, .14);
 
   /* Cômodos (por tipo de área) */
-  --room-interno: #0f1f3d;
-  --room-circulacao: #0a1528;
-  --room-sacada: #070d19;
-  --room-sel: #17336b;
+  --room-interno: #1b1d21;
+  --room-circulacao: #17181b;
+  --room-sacada: #121315;
+  --room-sel: #1c2740;
 
   /* Elementos da planta */
-  --wall: #d6dff0;
-  --rail: #7f93bd;
-  --grid: #0b162c;
-  --grid-strong: #122243;
+  --wall: #e3e5e9;
+  --rail: #8d9099;
+  --grid: #151618;
+  --grid-strong: #1c1e21;
 
   /* Estados */
-  --ok: #43c59a;
-  --wait: #e2b553;
-  --danger: #ff7a7a;
+  --ok: #5fb894;
+  --wait: #d8b25e;
+  --danger: #ea7f7f;
 
   /* Fontes */
   --f-display: "Syne", "Archivo", system-ui, sans-serif;
@@ -47,7 +48,7 @@ html { background: var(--bg); }
 
 body {
   margin: 0;
-  background: radial-gradient(1100px 480px at 78% -8%, var(--glow) 0%, transparent 62%), var(--bg);
+  background: var(--bg);
   color: var(--fg);
   font-family: var(--f-body);
   font-size: 15px;
@@ -71,21 +72,38 @@ textarea { font: inherit; color: inherit; }
 h1 {
   margin: 0;
   font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(30px, 5.4vw, 56px);
-  line-height: 1.02;
-  letter-spacing: -.025em;
+  font-weight: 600;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.01em;
   text-wrap: balance;
   max-width: 16ch;
 }
 
 .eyebrow {
   font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 12px;
+  color: var(--muted);
 }
+
+/* Assinatura: linha de cota com os tiques diagonais do desenho técnico */
+.cota-linha { position: relative; border-top: 1px solid var(--line-strong); }
+.cota-linha::before,
+.cota-linha::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 9px;
+  background: var(--muted);
+  transform: rotate(45deg);
+}
+.cota-linha::before { left: 0; }
+.cota-linha::after { right: 0; }
+/* No cabeçalho a linha fica embaixo */
+.top.cota-linha { border-top: 0; border-bottom: 1px solid var(--line-strong); }
+.top.cota-linha::before,
+.top.cota-linha::after { top: auto; bottom: -5px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

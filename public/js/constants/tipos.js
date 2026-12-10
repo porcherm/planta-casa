@@ -8,10 +8,10 @@
  * - semParede: não gera paredes ao redor.
  */
 export const TIPOS_COMODO = {
-  interno: { rotulo: 'Cômodo', cor3d: '#21406f' },
-  circulacao: { rotulo: 'Circulação', cor3d: '#172a4c' },
-  sacada: { rotulo: 'Sacada', cor3d: '#132744', externo: true },
-  indefinido: { rotulo: 'A confirmar', cor3d: '#141c2c', semParede: true },
+  interno: { rotulo: 'Cômodo', cor3d: '#3a3d44' },
+  circulacao: { rotulo: 'Circulação', cor3d: '#303237' },
+  sacada: { rotulo: 'Sacada', cor3d: '#2a2c31', externo: true },
+  indefinido: { rotulo: 'A confirmar', cor3d: '#1f2125', semParede: true },
 };
 
 export const TIPO_COMODO_PADRAO = 'interno';
