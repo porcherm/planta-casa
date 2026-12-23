@@ -11,3 +11,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Vídeos de lançamento gerados (/brag)
+brag-output/
+brag-output-*/
